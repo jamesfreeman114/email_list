@@ -4,20 +4,28 @@ unsubscribers = set()
 
 # Function to add an email
 def add_email(email, set_name):
-
+    set_name.add(email)
     print(f"Email '{email}' added to {'subscribers' if set_name == subscribers else 'unsubscribers'}.")
 
 # Function to remove an email
 def remove_email(email, set_name):
-    pass
+    if email in set_name:
+        set_name.remove(email)
+        print(f"Email {email} removed from {set_name}")
+    else:
+        print(f"Email {email} not found in the set.")
+
 
 # Function to display emails
 def display_emails(set_name):
-    pass
+    for email in set_name:
+        print(f"{email}")
 
 # Function to find active subscribers. Return the set.
 def find_active_subscribers():
-    pass
+    active = subscribers - unsubscribers
+    for subscriber in active:
+        print(f"{subscriber}")
 
 # Adding emails to subscribers (notice that some people subscribe more than once)
 add_email("user1@example.com", subscribers)
@@ -46,10 +54,11 @@ add_email("user10@example.com", unsubscribers)
 
 # Displaying subscribers and unsubscribers
 print("All Subscribers:")
-
+display_emails(subscribers)
 
 print("All Unsubscribers:")
-
+display_emails(unsubscribers)
 
 # Finding active subscribers
 print("Active Subscribers:")
+find_active_subscribers()
